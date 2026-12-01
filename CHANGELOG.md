@@ -8,7 +8,7 @@ Changelog](http://keepachangelog.com/en/1.0.0/).
 
 ### Added:
 
-- TRADE-1469: Added test for the imagenator-L2 chain in production and UAT. The tests
+- TRADE-1469: Added test for the imagenator-L2 chain in UAT. The tests
   request variable metadata from CMR to identify which variables should be used for
   the test.
 
