@@ -10,7 +10,7 @@ Changelog](http://keepachangelog.com/en/1.0.0/).
 
 - DAS-2520 - Adds tests for the `variable-only-opendap-subsetter` service chain in PROD and UAT.
   Up to two configured variables are requested with NetCDF-4 output. Collections with no configured
-  variables are requested with OPeNDAP URL output.
+  variables are recorded as failures, as the chain only performs variable subsetting.
 
 ## [v1.8.0] - 2026-11-17
 

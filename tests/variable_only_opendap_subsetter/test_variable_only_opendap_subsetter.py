@@ -5,9 +5,6 @@ from harmony import Collection
 
 from tests.conftest import AutotesterRequest, get_configured_variable_names
 
-NETCDF4_FORMAT = 'application/netcdf'
-OPENDAP_URL_FORMAT = 'application/x-netcdf4;profile=opendap_url'
-
 
 def test_variable_only_opendap_subsetter(
     failed_tests, harmony_client, service_collection, earthaccess_login
@@ -21,21 +18,22 @@ def test_variable_only_opendap_subsetter(
         )
         assert granules, 'The collection has no granules'
 
-        # Request up to two configured variables (all variables if none are configured).
+        # Request up to two configured variables.
         variables = get_configured_variable_names(
             harmony_client, service_collection['concept_id']
         )[0:2]
-        # In this test, a request for all variables in netcdf format won't result in a
-        # variable subset request; Harmony routes it to harmony/download, which is
-        # listed before this chain. For all variables, ask for OPENDAP URL which is
-        # also supported by the chain.
-        output_format = OPENDAP_URL_FORMAT if variables == ['all'] else NETCDF4_FORMAT
+
+        # The VOSS chain is associated with the collection and yet no variables
+        # have been configured.
+        assert variables != ['all'], (
+            'The collection has no configured variables (UMM-Var) to subset'
+        )
 
         harmony_request = AutotesterRequest(
             collection=Collection(id=service_collection['concept_id']),
             granule_id=[granules[0]['meta']['concept-id']],
             variables=variables,
-            format=output_format,
+            format='application/netcdf',
         )
 
         # Submit the job and get the JSON output once completed
@@ -47,10 +45,8 @@ def test_variable_only_opendap_subsetter(
             f'Harmony request failed:\n\n{result_json["message"]}'
         )
 
-        # Check the result is a subsetted file, or an OPeNDAP request URL.
-        ensure_correct_output(
-            result_json['links'], output_format, result_json['message']
-        )
+        # Check the result is a subsetted file
+        ensure_correct_files_created(result_json['links'], result_json['message'])
     except AssertionError as exception:
         # Cache error message and re-raise the AssertionError to fail the test
         url = (
@@ -76,15 +72,11 @@ def test_variable_only_opendap_subsetter(
         raise AssertionError('Unexpected request failure') from exception
 
 
-def ensure_correct_output(
-    harmony_result_json_links: list[dict], output_format: str, message: str
-):
-    """Check the output link.
+def ensure_correct_files_created(harmony_result_json_links: list[dict], message: str):
+    """Check the output file.
 
-    For NetCDF-4 output, HOSS stages one file with the HOSS subsetting suffix
-    `_subsetted.nc4`. For OPeNDAP URL output, HOSS returns the unexecuted
-    OPeNDAP request URL instead: a DAP4 request for the `.dap.nc4` response of
-    the granule, with the variables in a `dap4.ce` constraint expression.
+    There should be one output data file with the HOSS subsetting suffix
+    `_subsetted.nc4`.
 
     """
     data_links = [link for link in harmony_result_json_links if link['rel'] == 'data']
@@ -92,11 +84,6 @@ def ensure_correct_output(
         f'Expected 1 data link, but found {len(data_links)}:\n\n{message}'
     )
 
-    if output_format == OPENDAP_URL_FORMAT:
-        assert '.dap.nc4?dap4.ce=' in data_links[0]['href'], (
-            f'Data link is not an OPeNDAP DAP4 request URL:\n\n{data_links[0]["href"]}'
-        )
-    else:
-        assert data_links[0]['href'].endswith('_subsetted.nc4'), (
-            f'Data link is not a subsetted NetCDF-4 file:\n\n{data_links[0]["href"]}'
-        )
+    assert data_links[0]['href'].endswith('_subsetted.nc4'), (
+        f'Data link is not a subsetted NetCDF-4 file:\n\n{data_links[0]["href"]}'
+    )
