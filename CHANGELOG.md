@@ -4,6 +4,13 @@ The Harmony Autotester follows semantic versioning. All notable changes to this
 project will be documented in this file. The format is based on [Keep a
 Changelog](http://keepachangelog.com/en/1.0.0/).
 
+## [Unreleased]
+
+### Added:
+
+- TRADE-1469: Added test for the imagenator-L2 chain in UAT. The tests
+  request variable metadata from CMR to identify which variables should be used for
+  the test.
 ## [v1.9.0] - 2026-11-27
 
 ### Added:
