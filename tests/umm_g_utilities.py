@@ -181,7 +181,7 @@ def get_filter_variables(
     if not variables:
         return vars
 
-    # Create CMR Search URL
+    # Create CMR Search URL to get varaiables
     res = urlsplit(capabilities['services'][0]['href'])
     cmr_root = f'{res.scheme}://{res.netloc}'
     cmr_url = f'{cmr_root}/search/variables.umm_json?page_size=100'
