@@ -4,6 +4,14 @@ The Harmony Autotester follows semantic versioning. All notable changes to this
 project will be documented in this file. The format is based on [Keep a
 Changelog](http://keepachangelog.com/en/1.0.0/).
 
+## [Unreleased]
+
+### Added:
+
+- TRADE-1182 - Added reusable utility function to detect incorrect service execution during
+harmony-autotester runs and fail the test with informative error. Updated all tests to use
+the utility function
+
 ## [v1.9.0] - 2026-11-27
 
 ### Added:

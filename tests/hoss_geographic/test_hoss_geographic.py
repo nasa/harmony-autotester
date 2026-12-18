@@ -3,7 +3,11 @@
 import earthaccess
 from harmony import BBox, Collection
 
-from tests.conftest import AutotesterRequest, get_configured_variable_names
+from tests.conftest import (
+    AutotesterRequest,
+    evaluate_success,
+    get_configured_variable_names,
+)
 from tests.umm_g_utilities import generate_partial_spatial_box
 
 
@@ -38,10 +42,8 @@ def test_hoss_geographic(
         harmony_job_id = harmony_client.submit(harmony_request)
         result_json = harmony_client.result_json(harmony_job_id)
 
-        # Check the response was successful
-        assert result_json['status'] == 'successful', (
-            f'Harmony request failed:\n\n{result_json["message"]}'
-        )
+        # Check request success and that the correct service was called
+        evaluate_success('sds/HOSS-geographic', result_json)
 
         # Check the URLs for results are all of the expected type.
         ensure_correct_files_created(result_json['links'])

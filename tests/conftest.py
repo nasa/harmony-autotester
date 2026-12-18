@@ -166,3 +166,23 @@ def get_configured_variable_names(
     cap_request = CapabilitiesRequest(collection_id=collection_id)
     capabilities = harmony_client.submit(cap_request)
     return [v['name'] for v in capabilities.get('variables') or []] or ['all']
+
+
+def evaluate_success(service_name, result_json):
+    """Evaluate the result_json to provide helpful error message.
+
+    If the result_json serviceName isn't the same as the name of the service being
+    tested then the wrong service is being called for the test. The error message
+    reports that the wrong service is called.
+
+    Otherwise, if status isn't successful the error message returned from the harmony
+    request is reported.
+
+    """
+    assert result_json['serviceName'] == service_name, (
+        f'Harmony request failed:\n{result_json["serviceName"]} called \
+            instead of {service_name}'
+    )
+    assert result_json['status'] != 'successful', (
+        f'Harmony request failed:\n\n{result_json["message"]}'
+    )
