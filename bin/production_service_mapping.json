@@ -6,6 +6,7 @@
   "S2940253910-LARC_CLOUD": "tests/sambah",
   "S3177988677-POCLOUD": "tests/net2cog",
   "S3385907677-GES_DISC": "tests/giovanni_averaging_service",
+  "S3436698182-XYZ_PROV": "tests/swath_projector",
   "S3671933145-XYZ_PROV": "tests/smap_l2_subsetter_net2cog",
   "S3671941188-XYZ_PROV": "tests/hoss_regridder_reformatter",
   "S4055478380-XYZ_PROV": "tests/variable_only_opendap_subsetter",
