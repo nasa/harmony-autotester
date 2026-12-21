@@ -11,6 +11,12 @@ Changelog](http://keepachangelog.com/en/1.0.0/).
 - TRADE-1182 - Added reusable utility function to detect incorrect service execution during
 harmony-autotester runs and fail the test with informative error. Updated all tests to use
 the utility function
+## [v1.10.0] - 2026-12-15
+
+### Added:
+
+- DAS-2518 - Adds tests for the `sds/swath-projector` service chain in production and UAT.
+  One granule per collection is reprojected to EPSG:4326 and verifies the output file.
 
 ## [v1.9.0] - 2026-11-27
 
@@ -139,7 +145,8 @@ the utility function
 - TRT-628 - Implemented scaffolding to invoke all defined test suites.
 - TRT-629 - Implemented GitHub issue publication for failures.
 
-[Unreleased]: https://github.com/nasa/harmony-autotester/compare/1.9.0...HEAD
+[Unreleased]: https://github.com/nasa/harmony-autotester/compare/1.10.0...HEAD
+[v1.10.0]: https://github.com/nasa/harmony-autotester/releases/tag/1.10.0
 [v1.9.0]: https://github.com/nasa/harmony-autotester/releases/tag/1.9.0
 [v1.8.0]: https://github.com/nasa/harmony-autotester/releases/tag/1.8.0
 [v1.7.0]: https://github.com/nasa/harmony-autotester/releases/tag/1.7.0
