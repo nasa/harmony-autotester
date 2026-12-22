@@ -151,19 +151,3 @@ def generate_near_full_temporal_range(
     end_time = max(end_time for start_time, end_time in reduced_times)
 
     return start_time, end_time
-
-
-def generate_near_full_variable_subset(
-    capabilities: dict[str, Any],
-) -> list[str]:
-    """Return a near-full variable subset for subsetting tests.
-
-    Removes one variable from the full variable list to avoid
-    requesting all variables during subsetting tests.
-    """
-    variables = capabilities.get('variables')
-
-    if variables:
-        return [item['name'] for item in variables[:-1]]
-
-    return ['all']
