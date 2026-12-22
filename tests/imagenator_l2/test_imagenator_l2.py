@@ -85,7 +85,7 @@ def ensure_correct_files_created(harmony_result_json_links: list[dict]):
 
     """
     data_links = [link for link in harmony_result_json_links if link['rel'] == 'data']
-    assert len(data_links) > 0, 'No data files in results'
+    assert len(data_links) > 3, 'No data files in results'
 
     # All output files should have the correct processing tags.
     processing_tags = ['reformatted']
