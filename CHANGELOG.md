@@ -10,6 +10,12 @@ Changelog](http://keepachangelog.com/en/1.0.0/).
 
 - TRADE-1469: Added test for the imagenator-L2 chain in UAT. The tests request
   variable metadata from CMR to identify which variables should be used for the test.
+## [v1.10.0] - 2026-12-15
+
+### Added:
+
+- DAS-2518 - Adds tests for the `sds/swath-projector` service chain in production and UAT.
+  One granule per collection is reprojected to EPSG:4326 and verifies the output file.
 
 ## [v1.9.0] - 2026-11-27
 
@@ -138,7 +144,8 @@ Changelog](http://keepachangelog.com/en/1.0.0/).
 - TRT-628 - Implemented scaffolding to invoke all defined test suites.
 - TRT-629 - Implemented GitHub issue publication for failures.
 
-[Unreleased]: https://github.com/nasa/harmony-autotester/compare/1.9.0...HEAD
+[Unreleased]: https://github.com/nasa/harmony-autotester/compare/1.10.0...HEAD
+[v1.10.0]: https://github.com/nasa/harmony-autotester/releases/tag/1.10.0
 [v1.9.0]: https://github.com/nasa/harmony-autotester/releases/tag/1.9.0
 [v1.8.0]: https://github.com/nasa/harmony-autotester/releases/tag/1.8.0
 [v1.7.0]: https://github.com/nasa/harmony-autotester/releases/tag/1.7.0
