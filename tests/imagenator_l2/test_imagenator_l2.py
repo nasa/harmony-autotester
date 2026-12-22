@@ -3,9 +3,7 @@
 from harmony import CapabilitiesRequest, Collection
 
 from tests.conftest import AutotesterRequest
-from tests.umm_g_utilities import (
-    get_filter_variables,
-)
+from tests.umm_var_utilities import get_visualization_variable
 
 
 def test_imagenator_l2(failed_tests, harmony_client, service_collection):
@@ -27,15 +25,15 @@ def test_imagenator_l2(failed_tests, harmony_client, service_collection):
             collection_id=service_collection['concept_id']
         )
         capabilities = harmony_client.submit(cap_request)
-        filtering_variables = get_filter_variables(capabilities)
-        assert len(filtering_variables) > 0, (
-            f'Harmony request failed: {service_collection["concept_id"]} \
+        visualization_variable = get_visualization_variable(capabilities)
+        assert visualization_variable is not None, (
+            f'Metadata failure: {service_collection["concept_id"]}\
             has no filtering variables'
         )
 
         harmony_request = AutotesterRequest(
             collection=Collection(id=service_collection['concept_id']),
-            variables=filtering_variables[0],
+            variables=visualization_variable,
             max_results=10,
             format='image/png',
         )

@@ -3,3 +3,4 @@ harmony-py ~= 1.7.0
 pytest ~= 9.1.1
 pytest-xdist ~= 3.8.0
 earthaccess>=0.19.0
+requests ~= 2.32.3

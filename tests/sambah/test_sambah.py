@@ -8,10 +8,10 @@ from harmony import BBox, CapabilitiesRequest, Collection
 from tests.conftest import AutotesterRequest
 from tests.umm_g_utilities import (
     generate_near_full_temporal_range,
-    generate_near_full_variable_subset,
     generate_partial_spatial_box,
     get_granule_filename,
 )
+from tests.umm_var_utilities import generate_near_full_variable_subset
 
 
 def test_sambah(failed_tests, harmony_client, service_collection, earthaccess_login):

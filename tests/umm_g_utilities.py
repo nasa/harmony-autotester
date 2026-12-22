@@ -1,10 +1,7 @@
 """Utility functions for harmony-autotester pytest test suites."""
 
-import json
 from datetime import datetime
 from typing import Any
-from urllib import request
-from urllib.parse import urlsplit
 
 
 def get_granule_filename(granule: dict[str, Any]) -> str:
@@ -154,48 +151,3 @@ def generate_near_full_temporal_range(
     end_time = max(end_time for start_time, end_time in reduced_times)
 
     return start_time, end_time
-
-
-def generate_near_full_variable_subset(
-    capabilities: dict[str, Any],
-) -> list[str]:
-    """Return a near-full variable subset for subsetting tests.
-
-    Removes one variable from the full variable list to avoid
-    requesting all variables during subsetting tests.
-    """
-    variables = capabilities.get('variables')
-
-    if variables:
-        return [item['name'] for item in variables[:-1]]
-
-    return ['all']
-
-
-def get_filter_variables(
-    capabilities: dict[str, Any],
-) -> list[str]:
-    """Returns list of variables that can be used for filtering."""
-    vars = []
-    variables = capabilities.get('variables', None)
-    if not variables:
-        return vars
-
-    # Create CMR Search URL to get varaiables
-    res = urlsplit(capabilities['services'][0]['href'])
-    cmr_root = f'{res.scheme}://{res.netloc}'
-    cmr_url = f'{cmr_root}/search/variables.umm_json?page_size=100'
-
-    for variable in variables:
-        cmr_url += f'&concept_id={variable["href"].split("/")[-1]}'
-
-    cmr_response = request.urlopen(cmr_url)
-    cmr_results = json.loads(cmr_response.read().decode('utf-8'))
-    for item in cmr_results['items']:
-        umm = item.get('umm', None)
-        rurl = umm.get('RelatedURLs', None)
-        if rurl:
-            for r in rurl:
-                if r['URLContentType'] == 'VisualizationURL':
-                    vars.append(umm['Name'])
-    return vars
