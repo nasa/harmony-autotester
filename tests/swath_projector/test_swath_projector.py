@@ -5,7 +5,11 @@ from os.path import splitext
 import earthaccess
 from harmony import Collection
 
-from tests.conftest import AutotesterRequest
+from tests.conftest import (
+    AutotesterRequest,
+    check_result_service_name,
+    check_result_status,
+)
 
 
 def test_swath_projector(
@@ -37,10 +41,9 @@ def test_swath_projector(
         harmony_job_id = harmony_client.submit(harmony_request)
         result_json = harmony_client.result_json(harmony_job_id)
 
-        # Check the response was successful
-        assert result_json['status'] == 'successful', (
-            f'Harmony request failed:\n\n{result_json["message"]}'
-        )
+        # Check request success and that the correct service was called
+        check_result_service_name('sds/swath-projector', result_json)
+        check_result_status(result_json)
 
         # Check the result is a reprojected file
         ensure_correct_files_created(result_json['links'], result_json['message'])
