@@ -5,7 +5,8 @@ from harmony import Collection
 
 from tests.conftest import (
     AutotesterRequest,
-    evaluate_success,
+    check_result_service_name,
+    check_result_status,
     get_configured_variable_names,
 )
 
@@ -45,7 +46,8 @@ def test_variable_only_opendap_subsetter(
         result_json = harmony_client.result_json(harmony_job_id)
 
         # Check request success and that the correct service was called
-        evaluate_success('variable-only-opendap-subsetter', result_json)
+        check_result_service_name('variable-only-opendap-subsetter', result_json)
+        check_result_status(result_json)
 
         # Check the result is a subsetted file
         ensure_correct_files_created(result_json['links'], result_json['message'])

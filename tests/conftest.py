@@ -168,21 +168,27 @@ def get_configured_variable_names(
     return [v['name'] for v in capabilities.get('variables') or []] or ['all']
 
 
-def evaluate_success(service_name, result_json):
-    """Evaluate the result_json to provide helpful error message.
+def check_result_service_name(service_name, result_json):
+    """Check harmony result service name.
 
     If the result_json serviceName isn't the same as the name of the service being
     tested then the wrong service is being called for the test. The error message
     reports that the wrong service is called.
 
-    Otherwise, if status isn't successful the error message returned from the harmony
-    request is reported.
+    """
+    service_called = result_json.get('serviceName', '')
+    assert service_called == service_name, (
+        f'\nIncorrect service called: {service_called} called instead of {service_name}'
+    )
+
+
+def check_result_status(result_json):
+    """Check the harmony request status.
+
+    If the harmony service wasn't successful, record the error message
+    returned from the harmony request.
 
     """
-    assert result_json['serviceName'] == service_name, (
-        f'Harmony request failed:\n{result_json["serviceName"]} called \
-            instead of {service_name}'
-    )
-    assert result_json['status'] != 'successful', (
+    assert result_json['status'] == 'successful', (
         f'Harmony request failed:\n\n{result_json["message"]}'
     )

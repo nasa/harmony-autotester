@@ -3,7 +3,11 @@
 import earthaccess
 from harmony import BBox, Collection
 
-from tests.conftest import AutotesterRequest, evaluate_success
+from tests.conftest import (
+    AutotesterRequest,
+    check_result_service_name,
+    check_result_status,
+)
 from tests.umm_g_utilities import (
     generate_partial_spatial_box,
 )
@@ -53,7 +57,8 @@ def test_sambah_casper(
         result_json = harmony_client.result_json(harmony_job_id)
 
         # Check request success and that the correct service was called
-        evaluate_success('l2-subsetter-batchee-stitchee-concise', result_json)
+        check_result_service_name('l2-subsetter-batchee-stitchee-concise', result_json)
+        check_result_status(result_json)
 
         # Check the URLs for results are all of the expected type.
         ensure_correct_files_created(result_json['links'])
