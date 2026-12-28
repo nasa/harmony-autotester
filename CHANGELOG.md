@@ -4,6 +4,14 @@ The Harmony Autotester follows semantic versioning. All notable changes to this
 project will be documented in this file. The format is based on [Keep a
 Changelog](http://keepachangelog.com/en/1.0.0/).
 
+## [v1.11.0] - 2026-12-28
+
+### Added:
+
+- DAS-2513 - Adds tests for the `sds/trajectory-subsetter` service chain in production and UAT.
+  One granule per collection is requested with up to two configured variables and its full
+  temporal extent. The test checks for one output file with the `_subsetted` suffix.
+
 ## [v1.10.0] - 2026-12-15
 
 ### Added:
@@ -138,7 +146,8 @@ Changelog](http://keepachangelog.com/en/1.0.0/).
 - TRT-628 - Implemented scaffolding to invoke all defined test suites.
 - TRT-629 - Implemented GitHub issue publication for failures.
 
-[Unreleased]: https://github.com/nasa/harmony-autotester/compare/1.10.0...HEAD
+[Unreleased]: https://github.com/nasa/harmony-autotester/compare/1.11.0...HEAD
+[v1.11.0]: https://github.com/nasa/harmony-autotester/releases/tag/1.11.0
 [v1.10.0]: https://github.com/nasa/harmony-autotester/releases/tag/1.10.0
 [v1.9.0]: https://github.com/nasa/harmony-autotester/releases/tag/1.9.0
 [v1.8.0]: https://github.com/nasa/harmony-autotester/releases/tag/1.8.0
