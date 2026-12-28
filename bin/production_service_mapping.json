@@ -2,6 +2,7 @@
   "S2164732315-XYZ_PROV": "tests/hoss_geographic",
   "S2300730272-XYZ_PROV": "tests/hoss_projection_gridded",
   "S2697183066-XYZ_PROV": "tests/hybig",
+  "S2836723123-XYZ_PROV": "tests/trajectory_subsetter",
   "S2940253910-LARC_CLOUD": "tests/sambah",
   "S3177988677-POCLOUD": "tests/net2cog",
   "S3436698182-XYZ_PROV": "tests/swath_projector",
